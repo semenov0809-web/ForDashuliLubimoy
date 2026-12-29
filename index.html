@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff0f5">
+<title>Для Дашули ❤️</title>
+<style>
+:root{--pink:#f6c6d8;--rose:#e98bab;--deep:#a82f60;--wine:#7b234d;--lilac:#c9b3df;--cream:#fff8fb;--ink:#593448}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 15% 10%,#fff 0,transparent 30%),linear-gradient(145deg,#fff5f8,#f8e9f4 52%,#eee5f8);overflow-x:hidden}
+button{font:inherit}
+.bg-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg-hearts span{position:absolute;color:#e98bab30;animation:float 12s linear infinite;font-size:22px}
+@keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(35deg)}}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.card{width:min(720px,100%);min-height:590px;padding:clamp(24px,6vw,52px);border:1px solid #fff9;border-radius:32px;background:#ffffffc9;box-shadow:0 24px 80px #8e45631c;backdrop-filter:blur(12px);text-align:center;display:none;animation:appear .65s ease both}
+.card.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes appear{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.eyebrow{font:12px/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#b56b8b}
+h1,h2{font-weight:normal;color:var(--wine);margin:12px 0}
+h1{font-size:clamp(34px,7vw,58px)}h2{font-size:clamp(30px,6vw,46px)}
+p{font-size:18px;line-height:1.65;max-width:540px;margin:10px auto;color:#775568}
+button.primary{border:0;border-radius:999px;padding:15px 28px;color:white;background:linear-gradient(110deg,#c64c79,#9d4c9f);box-shadow:0 10px 24px #a33f7038;cursor:pointer;margin-top:22px;transition:.2s}
+button.primary:active{transform:scale(.97)}
+.heart-wrap{height:190px;display:grid;place-items:center;width:100%}
+.heart{font-family:Arial,sans-serif;color:#d83d6d;font-size:100px;line-height:1;filter:drop-shadow(0 10px 15px #d83d6d38);animation:beat 1.3s infinite;transition:font-size .18s}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.07)}}
+.rangebox{width:min(440px,100%);margin-top:22px}
+input[type=range]{width:100%;accent-color:#c64c79;cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;font:13px Arial,sans-serif;color:#a06b83}
+.love-value{font-size:15px;color:#a3436c;margin-top:8px}
+.bouquet{width:min(390px,100%);height:300px;margin:4px auto 0}
+.bouquet svg{width:100%;height:100%;overflow:visible}
+.flower{transform-box:fill-box;transform-origin:center;animation:sway 4s ease-in-out infinite}
+.flower:nth-child(2n){animation-delay:-1.4s}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.note{font-style:italic;color:#a04c78;font-size:22px;margin-top:6px}
+.carousel{width:100%;max-width:540px;margin:16px auto 0;position:relative}
+.photo-frame{height:min(58vh,470px);min-height:260px;background:#f8e5ee;border-radius:22px;overflow:hidden;box-shadow:0 14px 36px #71334b20;display:grid;place-items:center}
+.photo-frame img{width:100%;height:100%;object-fit:contain;background:#f4e8ee;display:block}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.arrow{border:1px solid #e8b6ca;background:#fff8fb;color:#a13d68;width:42px;height:42px;border-radius:50%;font-size:23px;cursor:pointer}
+.dots{display:flex;gap:7px}.dots button{border:0;width:8px;height:8px;border-radius:50%;padding:0;background:#e6bfd0;cursor:pointer}.dots button.on{background:#a83d6b;transform:scale(1.3)}
+.caption{font-size:20px;font-style:italic;color:#914367;margin:20px auto 4px}
+.footer{font:12px Arial,sans-serif;color:#b48a9c;margin-top:24px}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.nav button{border:1px solid #edc5d5;background:#fff9fc;color:#9c4b70;border-radius:99px;padding:9px 14px;cursor:pointer;font:13px Arial,sans-serif}
+.nav button.current{background:#f4d5e1}
+@media(max-width:480px){.card{min-height:calc(100vh - 32px);border-radius:24px;padding:26px 20px}.photo-frame{height:55vh}.bouquet{height:260px}}
+</style>
+</head>
+<body>
+<div class="bg-hearts" id="bg"></div>
+<main>
+<section class="card active" id="page0">
+<div class="eyebrow">маленькое послание для тебя</div>
+<div class="heart-wrap"><div class="heart">♥</div></div>
+<h1>Для тебя, Дашуля</h1>
+<p>Я приготовил кое-что особенное. Здесь — немного тепла, воспоминаний и очень много любви.</p>
+<button class="primary" onclick="showPage(1)">Открыть ❤️</button>
+<div class="footer">с любовью, для тебя</div>
+</section>
+<section class="card" id="page1">
+<div class="eyebrow">попробуй сама</div>
+<h2>А теперь измерим…</h2>
+<p>Передвинь ползунок и посмотри, как растёт моё сердечко.</p>
+<div class="heart-wrap"><div class="heart" id="bigHeart">♥</div></div>
+<div class="rangebox">
+<input id="loveRange" type="range" min="1" max="100" value="18" aria-label="Моя любовь к тебе">
+<div class="range-labels"><span>чуть-чуть</span><span>безгранично</span></div>
+<div class="love-value" id="loveText">Моя любовь к тебе: 18%</div>
+</div>
+<button class="primary" onclick="showPage(2)">Дальше — для тебя 🌷</button>
+<div class="nav"><button onclick="showPage(0)">← В начало</button></div>
+</section>
+<section class="card" id="page2">
+<div class="eyebrow">тебе — самые нежные цветы</div>
+<h2>Небольшой букет</h2>
+<div class="bouquet">
+<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+  <!-- Стебли -->
+  <g stroke="#5a8a60" stroke-width="4.5" fill="none" stroke-linecap="round">
+    <path d="M200 300 Q200 220 200 90"/>
+    <path d="M200 300 Q165 210 110 120"/>
+    <path d="M200 300 Q240 215 295 125"/>
+    <path d="M200 300 Q145 230 70 170"/>
+    <path d="M200 300 Q260 225 340 165"/>
+  </g>
+
+  <!-- Листья -->
+  <g fill="#7ab07a">
+    <ellipse cx="140" cy="180" rx="14" ry="36" transform="rotate(-45 140 180)"/>
+    <ellipse cx="260" cy="175" rx="13" ry="34" transform="rotate(48 260 175)"/>
+    <ellipse cx="100" cy="195" rx="12" ry="30" transform="rotate(-55 100 195)"/>
+    <ellipse cx="300" cy="190" rx="12" ry="31" transform="rotate(52 300 190)"/>
+    <ellipse cx="165" cy="220" rx="11" ry="28" transform="rotate(-38 165 220)"/>
+    <ellipse cx="240" cy="215" rx="11" ry="27" transform="rotate(40 240 215)"/>
+  </g>
+
+  <!-- Центральный цветок -->
+  <g transform="translate(200 85)">
+    <ellipse rx="28" ry="38" fill="#c9a0d4" transform="rotate(0)"/>
+    <ellipse rx="28" ry="38" fill="#c9a0d4" transform="rotate(40)"/>
+    <ellipse rx="28" ry="38" fill="#c9a0d4" transform="rotate(80)"/>
+    <ellipse rx="28" ry="38" fill="#c9a0d4" transform="rotate(120)"/>
+    <ellipse rx="28" ry="38" fill="#c9a0d4" transform="rotate(160)"/>
+    <ellipse rx="28" ry="38" fill="#c9a0d4" transform="rotate(200)"/>
+    <ellipse rx="28" ry="38" fill="#c9a0d4" transform="rotate(240)"/>
+    <ellipse rx="28" ry="38" fill="#c9a0d4" transform="rotate(280)"/>
+    <ellipse rx="28" ry="38" fill="#c9a0d4" transform="rotate(320)"/>
+    <ellipse rx="20" ry="28" fill="#e8c4e8" transform="rotate(20)"/>
+    <ellipse rx="20" ry="28" fill="#e8c4e8" transform="rotate(60)"/>
+    <ellipse rx="20" ry="28" fill="#e8c4e8" transform="rotate(100)"/>
+    <ellipse rx="20" ry="28" fill="#e8c4e8" transform="rotate(140)"/>
+    <ellipse rx="20" ry="28" fill="#e8c4e8" transform="rotate(180)"/>
+    <ellipse rx="20" ry="28" fill="#e8c4e8" transform="rotate(220)"/>
+    <ellipse rx="20" ry="28" fill="#e8c4e8" transform="rotate(260)"/>
+    <ellipse rx="20" ry="28" fill="#e8c4e8" transform="rotate(300)"/>
+    <ellipse rx="20" ry="28" fill="#e8c4e8" transform="rotate(340)"/>
+    <circle r="16" fill="#f0d0e8"/>
+    <circle r="8" fill="#e0a8d0"/>
+  </g>
+
+  <!-- Левый цветок -->
+  <g transform="translate(110 115)">
+    <ellipse rx="22" ry="32" fill="#c9a0d4" transform="rotate(0)"/>
+    <ellipse rx="22" ry="32" fill="#c9a0d4" transform="rotate(45)"/>
+    <ellipse rx="22" ry="32" fill="#c9a0d4" transform="rotate(90)"/>
+    <ellipse rx="22" ry="32" fill="#c9a0d4" transform="rotate(135)"/>
+    <ellipse rx="22" ry="32" fill="#c9a0d4" transform="rotate(180)"/>
+    <ellipse rx="22" ry="32" fill="#c9a0d4" transform="rotate(225)"/>
+    <ellipse rx="22" ry="32" fill="#c9a0d4" transform="rotate(270)"/>
+    <ellipse rx="22" ry="32" fill="#c9a0d4" transform="rotate(315)"/>
+    <ellipse rx="15" ry="22" fill="#e8c4e8" transform="rotate(22)"/>
+    <ellipse rx="15" ry="22" fill="#e8c4e8" transform="rotate(67)"/>
+    <ellipse rx="15" ry="22" fill="#e8c4e8" transform="rotate(112)"/>
+    <ellipse rx="15" ry="22" fill="#e8c4e8" transform="rotate(157)"/>
+    <ellipse rx="15" ry="22" fill="#e8c4e8" transform="rotate(202)"/>
+    <ellipse rx="15" ry="22" fill="#e8c4e8" transform="rotate(247)"/>
+    <ellipse rx="15" ry="22" fill="#e8c4e8" transform="rotate(292)"/>
+    <ellipse rx="15" ry="22" fill="#e8c4e8" transform="rotate(337)"/>
+    <circle r="12" fill="#f0d0e8"/>
+  </g>
+
+  <!-- Правый цветок -->
+  <g transform="translate(295 120)">
+    <ellipse rx="21" ry="30" fill="#c9a0d4" transform="rotate(0)"/>
+    <ellipse rx="21" ry="30" fill="#c9a0d4" transform="rotate(45)"/>
+    <ellipse rx="21" ry="30" fill="#c9a0d4" transform="rotate(90)"/>
+    <ellipse rx="21" ry="30" fill="#c9a0d4" transform="rotate(135)"/>
+    <ellipse rx="21" ry="30" fill="#c9a0d4" transform="rotate(180)"/>
+    <ellipse rx="21" ry="30" fill="#c9a0d4" transform="rotate(225)"/>
+    <ellipse rx="21" ry="30" fill="#c9a0d4" transform="rotate(270)"/>
+    <ellipse rx="21" ry="30" fill="#c9a0d4" transform="rotate(315)"/>
+    <ellipse rx="14" ry="20" fill="#e8c4e8" transform="rotate(22)"/>
+    <ellipse rx="14" ry="20" fill="#e8c4e8" transform="rotate(67)"/>
+    <ellipse rx="14" ry="20" fill="#e8c4e8" transform="rotate(112)"/>
+    <ellipse rx="14" ry="20" fill="#e8c4e8" transform="rotate(157)"/>
+    <ellipse rx="14" ry="20" fill="#e8c4e8" transform="rotate(202)"/>
+    <ellipse rx="14" ry="20" fill="#e8c4e8" transform="rotate(247)"/>
+    <ellipse rx="14" ry="20" fill="#e8c4e8" transform="rotate(292)"/>
+    <ellipse rx="14" ry="20" fill="#e8c4e8" transform="rotate(337)"/>
+    <circle r="11" fill="#f0d0e8"/>
+  </g>
+
+  <!-- Маленький левый -->
+  <g transform="translate(70 165) scale(0.7)">
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(0)"/>
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(60)"/>
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(120)"/>
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(180)"/>
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(240)"/>
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(300)"/>
+    <circle r="10" fill="#e8c4e8"/>
+  </g>
+
+  <!-- Маленький правый -->
+  <g transform="translate(340 160) scale(0.65)">
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(15)"/>
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(75)"/>
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(135)"/>
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(195)"/>
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(255)"/>
+    <ellipse rx="18" ry="26" fill="#d4b0d8" transform="rotate(315)"/>
+    <circle r="9" fill="#e8c4e8"/>
+  </g>
+
+  <!-- Ленточка -->
+  <path d="M155 250 Q200 280 245 250 L230 305 L170 305 Z" fill="#d8a8c8"/>
+  <path d="M155 250 Q200 290 245 250" stroke="#b070a0" stroke-width="2.5" fill="none"/>
+</svg>
+</div>
+<div class="note">Это тебе, моя Дашуля 💜</div>
+<p>Пусть эти нежные цветы напоминают тебе, как много ты для меня значишь.</p>
+<button class="primary" onclick="showPage(3)">К нашим воспоминаниям 📸</button>
+<div class="nav"><button onclick="showPage(1)">← Назад</button></div>
+</section>
+<section class="card" id="page3">
+<div class="eyebrow">наши моменты</div>
+<h2>Помнишь? 🥹</h2>
+<p>Листай фотографии — здесь частичка нашего времени вместе.</p>
+<div class="carousel">
+<div class="photo-frame"><img id="photo" alt="Наше совместное воспоминание"></div>
+<div class="controls">
+<button class="arrow" onclick="move(-1)" aria-label="Предыдущее фото">‹</button>
+<div class="dots" id="dots"></div>
+<button class="arrow" onclick="move(1)" aria-label="Следующее фото">›</button>
+</div>
+</div>
+<div class="caption">(помнишь, как мы первый раз пошли на каток? 🥹❤️)</div>
+<button class="primary" onclick="showPage(0)">Посмотреть ещё раз ❤️</button>
+<div class="nav"><button onclick="showPage(2)">← К букету</button></div>
+<div class="footer">самые тёплые воспоминания — рядом с тобой</div>
+</section>
+</main>
+<script>
+const photos = [
+"data:image/jpeg;base64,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",
+"data:image/jpeg;base64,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"
+];
+let current=0;
+function showPage(n){document.querySelectorAll('.card').forEach((el,i)=>el.classList.toggle('active',i===n));window.scrollTo({top:0,behavior:'smooth'});}
+const range=document.getElementById('loveRange');
+range.addEventListener('input',()=>{
+ const v=Number(range.value);
+ document.getElementById('bigHeart').style.fontSize=(55+v*1.35)+'px';
+ document.getElementById('loveText').textContent=v===100?'Моя любовь к тебе: бесконечность ∞':'Моя любовь к тебе: '+v+'%';
+});
+function renderPhoto(){
+ document.getElementById('photo').src=photos[current];
+ document.getElementById('dots').innerHTML=photos.map((_,i)=>'<button aria-label="Фото '+(i+1)+'" class="'+(i===current?'on':'')+'" onclick="go('+i+')"></button>').join('');
+}
+function move(d){current=(current+d+photos.length)%photos.length;renderPhoto();}
+function go(i){current=i;renderPhoto();}
+renderPhoto();
+const bg=document.getElementById('bg');
+for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent='♥';s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(-Math.random()*14)+'s';s.style.animationDuration=(10+Math.random()*12)+'s';s.style.fontSize=(12+Math.random()*22)+'px';bg.appendChild(s);}
+</script>
+</body>
+</html>
